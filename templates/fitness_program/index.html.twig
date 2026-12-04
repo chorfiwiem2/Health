@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Programmes d'entraînement{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Gestion des Programmes</h1>
+        <a href="{{ path('app_fitness_program_new') }}" class="btn btn-success">
+            <i class="bi bi-plus-lg"></i> Ajouter un programme
+        </a>
+    </div>
+
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Id</th>
+                <th>Image</th>
+                <th>Titre</th>
+                <th>Durée (min)</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for fitness_program in fitness_programs %}
+            <tr>
+                <td>{{ fitness_program.id }}</td>
+                <td>
+                    {# ✅ L'image est bien DANS la boucle #}
+                    {% if fitness_program.imageName %}
+                        <img src="{{ asset('uploads/' ~ fitness_program.imageName) }}" 
+                             alt="{{ fitness_program.title }}" 
+                             style="max-width: 80px; height: auto; border-radius: 5px;">
+                    {% else %}
+                        <span class="text-muted small">Aucune image</span>
+                    {% endif %}
+                </td>
+                <td><strong>{{ fitness_program.title }}</strong></td>
+                <td>{{ fitness_program.duration }} min</td>
+                <td class="text-end">
+                    <a href="{{ path('app_fitness_program_show', {'id': fitness_program.id}) }}" class="btn btn-sm btn-info text-white">Voir</a>
+                    <a href="{{ path('app_fitness_program_edit', {'id': fitness_program.id}) }}" class="btn btn-sm btn-primary">Modifier</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5" class="text-center">Aucun programme trouvé.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

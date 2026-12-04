@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New FitnessProgram{% endblock %}
+
+{% block body %}
+    <h1>Create new FitnessProgram</h1>
+
+    {{ include('fitness_program/_form.html.twig') }}
+
+    <a href="{{ path('app_fitness_program_index') }}">back to list</a>
+{% endblock %}

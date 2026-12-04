@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ProgramExercise{% endblock %}
+
+{% block body %}
+    <h1>ProgramExercise</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ program_exercise.id }}</td>
+            </tr>
+            <tr>
+                <th>Sets</th>
+                <td>{{ program_exercise.sets }}</td>
+            </tr>
+            <tr>
+                <th>Repetitions</th>
+                <td>{{ program_exercise.repetitions }}</td>
+            </tr>
+            <tr>
+                <th>Duration</th>
+                <td>{{ program_exercise.duration }}</td>
+            </tr>
+            <tr>
+                <th>RestDuration</th>
+                <td>{{ program_exercise.restDuration }}</td>
+            </tr>
+            <tr>
+                <th>ExerciseOrder</th>
+                <td>{{ program_exercise.exerciseOrder }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_program_exercise_index') }}">back to list</a>
+
+    <a href="{{ path('app_program_exercise_edit', {'id': program_exercise.id}) }}">edit</a>
+
+    {{ include('program_exercise/_delete_form.html.twig') }}
+{% endblock %}

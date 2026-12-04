@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}TrainingSession{% endblock %}
+
+{% block body %}
+    <h1>TrainingSession</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ training_session.id }}</td>
+            </tr>
+            <tr>
+                <th>Title</th>
+                <td>{{ training_session.title }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ training_session.description }}</td>
+            </tr>
+            <tr>
+                <th>SessionDate</th>
+                <td>{{ training_session.sessionDate ? training_session.sessionDate|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Duration</th>
+                <td>{{ training_session.duration }}</td>
+            </tr>
+            <tr>
+                <th>Capacity</th>
+                <td>{{ training_session.capacity }}</td>
+            </tr>
+            <tr>
+                <th>Status</th>
+                <td>{{ training_session.status }}</td>
+            </tr>
+            <tr>
+                <th>Location</th>
+                <td>{{ training_session.location }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_training_session_index') }}">back to list</a>
+
+    <a href="{{ path('app_training_session_edit', {'id': training_session.id}) }}">edit</a>
+
+    {{ include('training_session/_delete_form.html.twig') }}
+{% endblock %}

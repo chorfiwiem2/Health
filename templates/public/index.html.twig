@@ -1,0 +1,183 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Health & Fitness - Votre salle de sport en ligne{% endblock %}
+
+{% block body %}
+<!-- Hero Section -->
+<div class="hero-section position-relative overflow-hidden">
+    <div class="container py-5">
+        <div class="row align-items-center py-5">
+            <div class="col-lg-6 text-white">
+                <h1 class="display-3 fw-bold mb-4">Transformez votre corps,<br>Boostez votre santé</h1>
+                <p class="lead mb-4">Rejoignez la meilleure plateforme de coaching sportif. Programmes adaptés, coachs experts et communauté motivante.</p>
+                <div class="d-flex gap-3">
+                    {% if app.user %}
+                        <a href="{{ path('app_public_programs') }}" class="btn btn-light btn-lg px-4">
+                            <i class="fas fa-dumbbell me-2"></i>Voir nos programmes
+                        </a>
+                    {% else %}
+                        <a href="{{ path('app_register') }}" class="btn btn-light btn-lg px-4">
+                            <i class="fas fa-user-plus me-2"></i>Commencer gratuitement
+                        </a>
+                        <a href="{{ path('app_login') }}" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-sign-in-alt me-2"></i>Se connecter
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <!-- VIDÉO YOUTUBE -->
+                <div class="card shadow-lg border-0 overflow-hidden">
+                    <div class="card-body p-0">
+                        <div class="ratio ratio-16x9">
+                            <iframe src="https://www.youtube.com/embed/80JHiWXrq7Y" title="Vidéo présentation" allowfullscreen class="w-100 h-100"></iframe>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-dark text-white py-2 text-center small">
+                        <i class="fas fa-play me-1"></i>Découvrez nos programmes en vidéo
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Programmes en vedette -->
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold mb-3">
+            <i class="fas fa-star text-warning me-2"></i>Nos Programmes Stars
+        </h2>
+        <p class="lead text-muted">Des programmes adaptés à tous les niveaux</p>
+    </div>
+    
+    <div class="row">
+        {# ⚠️ On utilise "programs" (passé par le contrôleur) au lieu de "featuredServices" #}
+        {% for program in programs %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm card-hover">
+                {% if program.imageName %}
+                    <img src="{{ asset('uploads/' ~ program.imageName) }}" class="card-img-top" alt="{{ program.title }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="fas fa-running fa-3x text-muted"></i>
+                    </div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ program.title }}</h5>
+                    <p class="card-text">{{ program.description|slice(0, 100) }}...</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="badge bg-primary">{{ program.level }}</span>
+                        <span class="text-muted small">{{ program.duration }} min</span>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-top-0">
+                    <a href="{{ path('app_login') }}" class="btn btn-outline-primary w-100">
+                        <i class="fas fa-info-circle me-1"></i>Voir les détails
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12 text-center py-4">
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i>Aucun programme disponible pour le moment.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="text-center mt-4">
+        <a href="{{ path('app_public_programs') }}" class="btn btn-primary btn-lg">
+            <i class="fas fa-list me-2"></i>Voir tous nos programmes
+        </a>
+    </div>
+</div>
+
+<!-- Catégories -->
+<div class="bg-light py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold mb-3">
+                <i class="fas fa-th-large text-success me-2"></i>Explorez nos catégories
+            </h2>
+        </div>
+        
+        <div class="row justify-content-center">
+            {% for category in categories %}
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 border-0 shadow-sm text-center card-hover">
+                    <div class="card-body py-4">
+                        <i class="fas fa-dumbbell fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">{{ category.name }}</h5>
+                        <p class="card-text text-muted small">{{ category.description|slice(0, 50) }}...</p>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12 text-center">
+                <p class="text-muted">Aucune catégorie disponible pour le moment.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Pourquoi nous choisir -->
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold mb-3">Pourquoi nous choisir ?</h2>
+    </div>
+    <div class="row">
+        <div class="col-md-3 text-center mb-4">
+            <div class="bg-primary rounded-circle p-3 d-inline-block mb-3"><i class="fas fa-user-tie fa-2x text-white"></i></div>
+            <h4>Coachs certifiés</h4>
+            <p class="text-muted">Des professionnels à votre écoute</p>
+        </div>
+        <div class="col-md-3 text-center mb-4">
+            <div class="bg-success rounded-circle p-3 d-inline-block mb-3"><i class="fas fa-calendar-check fa-2x text-white"></i></div>
+            <h4>Réservation facile</h4>
+            <p class="text-muted">Réservez vos séances en 2 clics</p>
+        </div>
+        <div class="col-md-3 text-center mb-4">
+            <div class="bg-warning rounded-circle p-3 d-inline-block mb-3"><i class="fas fa-apple-alt fa-2x text-white"></i></div>
+            <h4>Plans nutritionnels</h4>
+            <p class="text-muted">Des repas adaptés à vos objectifs</p>
+        </div>
+        <div class="col-md-3 text-center mb-4">
+            <div class="bg-info rounded-circle p-3 d-inline-block mb-3"><i class="fas fa-shield-alt fa-2x text-white"></i></div>
+            <h4>100% sécurisé</h4>
+            <p class="text-muted">Vos données sont protégées</p>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action final -->
+<div class="bg-gradient-primary py-5">
+    <div class="container text-center">
+        <h2 class="display-5 fw-bold mb-4 text-white">Prêt à transformer votre vie ?</h2>
+        <div class="d-flex justify-content-center gap-3">
+            {% if app.user %}
+                <a href="{{ path('app_public_programs') }}" class="btn btn-light btn-lg px-5">Découvrir nos programmes</a>
+            {% else %}
+                <a href="{{ path('app_register') }}" class="btn btn-light btn-lg px-5">S'inscrire gratuitement</a>
+                <a href="{{ path('app_login') }}" class="btn btn-outline-light btn-lg px-5">Se connecter</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+}
+.card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card-hover:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15) !important; }
+.bg-gradient-primary { background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); }
+</style>
+{% endblock %}

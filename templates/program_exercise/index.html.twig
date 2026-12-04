@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ProgramExercise index{% endblock %}
+
+{% block body %}
+    <h1>ProgramExercise index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Sets</th>
+                <th>Repetitions</th>
+                <th>Duration</th>
+                <th>RestDuration</th>
+                <th>ExerciseOrder</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for program_exercise in program_exercises %}
+            <tr>
+                <td>{{ program_exercise.id }}</td>
+                <td>{{ program_exercise.sets }}</td>
+                <td>{{ program_exercise.repetitions }}</td>
+                <td>{{ program_exercise.duration }}</td>
+                <td>{{ program_exercise.restDuration }}</td>
+                <td>{{ program_exercise.exerciseOrder }}</td>
+                <td>
+                    <a href="{{ path('app_program_exercise_show', {'id': program_exercise.id}) }}">show</a>
+                    <a href="{{ path('app_program_exercise_edit', {'id': program_exercise.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_program_exercise_new') }}">Create new</a>
+{% endblock %}

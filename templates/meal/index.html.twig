@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Meal index{% endblock %}
+
+{% block body %}
+    <h1>Meal index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>MealTime</th>
+                <th>Calories</th>
+                <th>Proteins</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for meal in meals %}
+            <tr>
+                <td>{{ meal.id }}</td>
+                <td>{{ meal.name }}</td>
+                <td>{{ meal.description }}</td>
+                <td>{{ meal.mealTime ? meal.mealTime|date('Y-m-d') : '' }}</td>
+                <td>{{ meal.calories }}</td>
+                <td>{{ meal.proteins }}</td>
+                <td>
+                    <a href="{{ path('app_meal_show', {'id': meal.id}) }}">show</a>
+                    <a href="{{ path('app_meal_edit', {'id': meal.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_meal_new') }}">Create new</a>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}NutritionPlan index{% endblock %}
+
+{% block body %}
+    <h1>NutritionPlan index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>StartDate</th>
+                <th>EndDate</th>
+                <th>Status</th>
+                <th>CreatedAt</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for nutrition_plan in nutrition_plans %}
+            <tr>
+                <td>{{ nutrition_plan.id }}</td>
+                <td>{{ nutrition_plan.title }}</td>
+                <td>{{ nutrition_plan.description }}</td>
+                <td>{{ nutrition_plan.startDate ? nutrition_plan.startDate|date('Y-m-d') : '' }}</td>
+                <td>{{ nutrition_plan.endDate ? nutrition_plan.endDate|date('Y-m-d') : '' }}</td>
+                <td>{{ nutrition_plan.status }}</td>
+                <td>{{ nutrition_plan.createdAt ? nutrition_plan.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_nutrition_plan_show', {'id': nutrition_plan.id}) }}">show</a>
+                    <a href="{{ path('app_nutrition_plan_edit', {'id': nutrition_plan.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_nutrition_plan_new') }}">Create new</a>
+{% endblock %}
